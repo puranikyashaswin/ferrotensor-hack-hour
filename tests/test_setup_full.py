@@ -29,14 +29,14 @@ class SetupFull(unittest.TestCase):
         done = self.setup()
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertIn("SETUP PASS", done.stdout)
-        self.assertIn("Next: ./1-chat-train.sh", done.stdout)
+        self.assertIn("Next: ./join.sh YOURNAME URL if the organisers gave you an address, then ./1-chat-train.sh", done.stdout)
         self.assertNotIn("FAIL", done.stdout)
 
     def test_a_program_without_chat_rows_fails_with_one_line_that_names_the_fix(self):
         done = self.setup(STUB_OLD="1")
         self.assertNotEqual(done.returncode, 0, done.stdout)
         self.assertNotIn("SETUP PASS", done.stdout)
-        self.assertNotIn("Next: ./1-chat-train.sh", done.stdout)
+        self.assertNotIn("Next: ./join.sh YOURNAME URL if the organisers gave you an address, then ./1-chat-train.sh", done.stdout)
         fails = [l for l in done.stdout.splitlines() if l.startswith("FAIL")]
         self.assertEqual(len(fails), 1, fails)
         self.assertIn("--loss-on", fails[0])

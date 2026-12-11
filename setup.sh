@@ -212,7 +212,7 @@ fi
 
 echo
 if [ "$PROBLEMS" -eq 0 ]; then
-  echo "SETUP PASS in $((SECONDS - T0)) s. Next: ./1-chat-train.sh"
+  echo "SETUP PASS in $((SECONDS - T0)) s. Next: ./join.sh YOURNAME URL if the organisers gave you an address, then ./1-chat-train.sh"
 else
   echo "SETUP FAIL: $PROBLEMS problem(s) above, after $((SECONDS - T0)) s."
   exit 1

@@ -18,7 +18,7 @@ With a coding agent: paste this line into it, and it sets up the folder and trai
 - A laptop that has a prebuilt binary: an Apple silicon Mac, or Linux on x86-64 with a Vulkan GPU (NVIDIA, AMD or Intel, with its driver).
 - 8 GB of RAM or more, and about 400 MB of free disk.
 - `bash`, `curl` and `python3` (3.8 or newer; the standard library is enough).
-- The only download is the program itself (about 7 MB). The chat model is trained from scratch, so there is no model to fetch. With the organisers' USB or AirDrop bundle you need no network at all (see [offline/README.md](offline/README.md)).
+- The only download is the program itself (about 7 MB). The chat model is trained from scratch, so there is no model to fetch.
 
 There is no prebuilt file for Windows, so a guest with a Windows laptop pairs with a neighbour: sit with someone whose laptop works, run the steps on that laptop and take turns. The same holds for a laptop with an old GPU driver.
 
@@ -31,6 +31,8 @@ On Linux, the Vulkan loader and a driver must be present (on Ubuntu, `libvulkan1
 Run `./setup.sh` at home, on your own Wi-Fi, the evening before. Bring your charger: training runs the GPU hard, and a laptop on battery slows down.
 
 ## The path
+
+Open a terminal in this folder. On a Mac, in Finder, right click the folder, then choose "New Terminal at Folder". On Linux, right click in the folder, then choose "Open in Terminal". A guest with a Windows laptop pairs with a neighbour (see Requirements).
 
 Run these in order, from this folder. Only one numbered script runs in a folder at a time: a second one stops with a line that names the first.
 
@@ -45,7 +47,7 @@ Run these in order, from this folder. Only one numbered script runs in a folder 
 
 ```
 GPU CHECK PASS: <your GPU> (<backend>, <type>), <n> kernel checks passed.
-SETUP PASS in <n> s. Next: ./1-chat-train.sh
+SETUP PASS in <n> s. Next: ./join.sh YOURNAME URL if the organisers gave you an address, then ./1-chat-train.sh
 ```
 
 Do not go on until you see `SETUP PASS`. It appears only when the program can train on chat rows. If a line says FAIL, read the message, fix that, and run `./setup.sh` again. The version of the program is one variable at the top of the script: `FT_VERSION=... ./setup.sh` picks another release.
@@ -71,7 +73,7 @@ The organisers give you the URL. Do this before step 1: a join after training sh
 ./1-chat-talk.sh
 ```
 
-The model says who trained it. The name is the one you gave to `./join.sh`; without a join, give it with `--name`. With no name the script stops with one line. `--place YourCity` puts your city into the data too. `--out NAME` trains into another folder. `STEPS=500` gives a faster, rougher run.
+The model says who trained it. The name is the one you gave to `./join.sh`; without a join, give it with `--name`. A name of two words needs quotes, for example `--name "Maria Jose"`. With no name the script stops with one line. `--place YourCity` puts your city into the data too. `--out NAME` trains into another folder. `STEPS=500` gives a faster, rougher run.
 
 The script makes about 120,000 short chat exchanges on your laptop, then trains for 977 steps. The model has 4 layers of width 256 (5,245,184 parameters) and a learned vocabulary of 2,048 pieces. The data are short exchanges, packed end to end into windows of 128 tokens, and the loss counts only the reply. The loss falls a long way; the measured numbers are under "What the numbers mean". At the end it prints:
 
@@ -82,7 +84,7 @@ Elapsed: <n> s. Next: ./1-chat-talk.sh
 
 The script takes under four minutes on the laptop described under "What the numbers mean". A slower laptop needs longer: let it run.
 
-`./1-chat-talk.sh` opens the chat on your model. On a terminal it takes the full screen; add `--plain` for the line version. One line says which model it loaded. Type a message and press Enter. `/exit` ends it. The model learns small talk, questions about itself and a few typos. It has no memory of earlier turns and says so when a question is too big for it ("I am too small to know that").
+`./1-chat-talk.sh` opens the chat on your model. On a terminal it takes the full screen; add `--plain` for the line version. One line says which model it loaded. Type a message and press Enter. `/exit` ends it. The model learns small talk, questions about itself and a few typos. It says so when a question is too big for it ("I am too small to know that").
 
 The script never overwrites a model. It stops with one line when `out/chat` already exists, when `ferrotensor` is missing, or when the program is too old to train on chat rows. `./setup.sh` prints no `SETUP PASS` for such a program. Ask an organiser for the program of this hour and copy it into `bin/`: running `./setup.sh` again fetches the same file.
 
@@ -110,7 +112,7 @@ This takes under four minutes on that laptop (see "What the numbers mean").
 
 ## If you fall behind
 
-If your laptop is too slow for step 1, the organisers have a finished model of step 1 on a stick. Install it with `./1-chat-rescue.sh FOLDER`, where FOLDER is the folder on the stick. It copies the model into `out/chat`, and then `./1-chat-talk.sh` and `./2-style-train.sh` work as if step 1 had run here. It needs no network, and it never overwrites a finished `out/chat` unless you add `--replace`.
+If your laptop is too slow for step 1, sit with a neighbour whose laptop is faster and take turns. A finished step 1 model in a folder installs with `./1-chat-rescue.sh FOLDER`, where FOLDER is that folder. It copies the model into `out/chat`, and then `./1-chat-talk.sh` and `./2-style-train.sh` work as if step 1 had run here. It needs no network, and it never overwrites a finished `out/chat` unless you add `--replace`.
 
 ## Extra: a page as a PDF
 
@@ -161,12 +163,12 @@ These numbers were measured on 11 December 2026 on one MacBook Air with an Apple
 | `setup.sh` | binary, GPU check, and the check at the table (`--check`) |
 | `1-chat-train.sh`, `1-chat-talk.sh` | step 1: train a small chat model, then talk to it |
 | `2-style-train.sh`, `2-style-talk.sh` | part two: teach it to talk like you, then talk to it |
-| `1-chat-rescue.sh` | installs a finished step 1 model from a stick |
+| `1-chat-rescue.sh` | installs a finished step 1 model from a folder |
 | `3-page-talk.sh` | extra: the model writes a page as a PDF |
 | `join.sh` | optional: show your run on the room's screen |
 | `chat/` | the chat data generator and its exam, the card tools, the card prompt and the PDF writer |
 | `kit.py`, `lib.sh` | small helpers for the scripts |
 | `tests/` | the kit's own tests, with a stub `ferrotensor` and a stub of the room's screen on 127.0.0.1: `python3 -I -m unittest discover -s tests` (no GPU, no network) |
-| `offline/` | USB or AirDrop bundle, see its README |
-| `offline/fill.sh` | organisers: downloads and checks the bundle before the day |
+| `offline/` | files that replace the download of setup, see its README |
+| `offline/fill.sh` | downloads and checks those files in advance |
 | `out/`, `bin/` | what the scripts create; safe to delete |

@@ -8,7 +8,7 @@ Your job: set it up, train the model, and tell the user the command that opens t
 1. Do not stop to ask questions before training. The name that the model says when asked who trained it is the one the user already gave you (a first name or a handle). If there is none, use `workshop`.
 2. Set up: `./setup.sh`
    - It downloads the program (about 7 MB) and checks it by sha256. The chat model is trained from scratch, so nothing else is fetched. A file in `offline/` replaces the download.
-   - Worked when: its last line starts `SETUP PASS` and ends `Next: ./1-chat-train.sh`, `bin/ferrotensor` exists, and `./setup.sh --check` prints a last line that starts `CHECK PASS`.
+   - Worked when: its last line starts `SETUP PASS` and ends `then ./1-chat-train.sh`, `bin/ferrotensor` exists, and `./setup.sh --check` prints a last line that starts `CHECK PASS`.
 3. Train: `./1-chat-train.sh --name NAME` (NAME from step 1)
    - Takes under four minutes on an M2 MacBook Air (the measured run is in README.md, "What the numbers mean"). A slower laptop needs longer. Do not interrupt it. If your tool stops a command after a few minutes, run it in the background with its output in `out/train.log` and read that file once a minute.
    - Worked when: its last lines are `CHAT-TRAIN loss A -> B (...)` and `Next: ./1-chat-talk.sh`, `out/chat/model.safetensors` exists, and `out/chat-train.json` holds `steps` (equal to the number in the `CHAT-TRAIN` line) and `final_loss` (a number).
