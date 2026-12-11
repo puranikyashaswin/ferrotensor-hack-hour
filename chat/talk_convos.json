@@ -1,0 +1,140 @@
+{
+ "about": "15 conversations of 3 guest messages. Openers: the first three probe messages of four kinds, and three requests for a joke. The second and third messages answer the model's last line as a guest would. Fixed in advance, used for every model.",
+ "conversations": [
+  {
+   "id": "c01",
+   "kind": "hello",
+   "messages": [
+    "hello robot",
+    "i am good, and you?",
+    "what can you talk about?"
+   ]
+  },
+  {
+   "id": "c02",
+   "kind": "hello",
+   "messages": [
+    "good day to you",
+    "not bad, just saying hi",
+    "tell me more"
+   ]
+  },
+  {
+   "id": "c03",
+   "kind": "hello",
+   "messages": [
+    "hey little bot",
+    "i am fine",
+    "why?"
+   ]
+  },
+  {
+   "id": "c04",
+   "kind": "how_are_you",
+   "messages": [
+    "how are you feeling right now",
+    "i am good, and you?",
+    "music"
+   ]
+  },
+  {
+   "id": "c05",
+   "kind": "how_are_you",
+   "messages": [
+    "hope you are doing well",
+    "a bit tired today",
+    "tell me more"
+   ]
+  },
+  {
+   "id": "c06",
+   "kind": "how_are_you",
+   "messages": [
+    "how have things been with you",
+    "great, thanks for asking",
+    "yes please"
+   ]
+  },
+  {
+   "id": "c07",
+   "kind": "what_can_you_do",
+   "messages": [
+    "what are you good for",
+    "music",
+    "tell me more"
+   ]
+  },
+  {
+   "id": "c08",
+   "kind": "what_can_you_do",
+   "messages": [
+    "how can you be of help to me",
+    "a joke",
+    "why?"
+   ]
+  },
+  {
+   "id": "c09",
+   "kind": "what_can_you_do",
+   "messages": [
+    "what is your job here",
+    "food",
+    "yes please"
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "what is this ferrotensor everyone mentions",
+    "why is that useful?",
+    "tell me more"
+   ]
+  },
+  {
+   "id": "c11",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "how does ferrotensor train a model",
+    "and who made it?",
+    "yes please"
+   ]
+  },
+  {
+   "id": "c12",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "is ferrotensor open source",
+    "cool",
+    "why?"
+   ]
+  },
+  {
+   "id": "c13",
+   "kind": "joke",
+   "messages": [
+    "can you tell me a joke or two",
+    "haha another one",
+    "why?"
+   ]
+  },
+  {
+   "id": "c14",
+   "kind": "joke",
+   "messages": [
+    "i could use a laugh, know a funny one",
+    "yes please",
+    "tell me more"
+   ]
+  },
+  {
+   "id": "c15",
+   "kind": "joke",
+   "messages": [
+    "do you have any funny jokes for me",
+    "that was funny",
+    "i am good, and you?"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "adapters": [
+    {
+      "backend": "Metal",
+      "cooperative_matrix": [
+        {
+          "ab_type": "f32",
+          "cr_type": "f32",
+          "k": 8,
+          "m": 8,
+          "n": 8,
+          "saturating_accumulation": false
+        },
+        {
+          "ab_type": "f16",
+          "cr_type": "f16",
+          "k": 8,
+          "m": 8,
+          "n": 8,
+          "saturating_accumulation": false
+        },
+        {
+          "ab_type": "f16",
+          "cr_type": "f32",
+          "k": 8,
+          "m": 8,
+          "n": 8,
+          "saturating_accumulation": false
+        }
+      ],
+      "device_type": "IntegratedGpu",
+      "driver": "",
+      "kernel_timing": "pass_boundaries",
+      "max_buffer_size": 4294967295,
+      "max_compute_invocations_per_workgroup": 1024,
+      "max_compute_workgroup_storage_size": 32768,
+      "max_storage_buffer_binding_size": 4294967292,
+      "name": "Apple M2",
+      "selected": true,
+      "shader_f16": true,
+      "vendor": "Apple"
+    }
+  ],
+  "arch": "aarch64",
+  "checks": [
+    {
+      "max_abs_err": 5.662441253662109e-7,
+      "name": "matmul 37x53 @ 53x29",
+      "passed": true,
+      "tolerance": 0.00009999999747378752
+    },
+    {
+      "max_abs_err": 3.4924596548080444e-10,
+      "name": "softmax 7x1031",
+      "passed": true,
+      "tolerance": 9.999999974752427e-7
+    },
+    {
+      "max_abs_err": 2.384185791015625e-7,
+      "name": "rms_norm 5x777",
+      "passed": true,
+      "tolerance": 0.00009999999747378752
+    },
+    {
+      "max_abs_err": 0.002780914306640625,
+      "name": "coop matmul routed 64x128 @ 128x96",
+      "passed": true,
+      "tolerance": 0.29398268461227417
+    },
+    {
+      "max_abs_err": 0.0029845833778381348,
+      "name": "coop matmul routed 64x128 @ (96x128)^T",
+      "passed": true,
+      "tolerance": 0.2817157208919525
+    },
+    {
+      "max_abs_err": 0.006884217262268066,
+      "name": "coop matmul split-K 32x1024 @ 1024x64",
+      "passed": true,
+      "tolerance": 0.8141997456550598
+    },
+    {
+      "max_abs_err": 0.0003917962312698364,
+      "name": "coop flash attention 1x64x2x64",
+      "passed": true,
+      "tolerance": 0.029999999329447746
+    },
+    {
+      "max_abs_err": 0.0,
+      "name": "coop f16 overflows on in-range inputs",
+      "passed": true,
+      "tolerance": 0.0
+    }
+  ],
+  "coop_default": "on",
+  "ferrotensor": "0.7.5",
+  "os": "macos"
+}

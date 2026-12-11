@@ -1,0 +1,16 @@
+bin/
+out/
+data/shakespeare.txt
+offline/*
+!offline/README.md
+!offline/fill.sh
+!offline/make-finished.sh
+# made by chat/gen_chat.py when a step needs them (default seed and flags: python3 chat/gen_chat.py --out DIR)
+chat/chat.jsonl
+chat/chat.txt
+chat/chat_labels.tsv
+chat/chat_val.jsonl
+chat/chat_val.txt
+chat/chat_val_labels.tsv
+__pycache__/
+.DS_Store

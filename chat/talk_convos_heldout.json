@@ -1,0 +1,140 @@
+{
+ "about": "Second set of 15 conversations of 3 guest messages (list S3). Openers: probe messages 4 to 6 of four kinds, and three new requests for a joke. The second and third messages are short follow-ups in wordings that are not in talk_convos.json. Written before any change; never used for wordings (gen_chat.py drops any wording like one of them). Fixed in advance, used for every model.",
+ "conversations": [
+  {
+   "id": "h01",
+   "kind": "hello",
+   "messages": [
+    "howdy partner",
+    "pretty good, thanks",
+    "go on"
+   ]
+  },
+  {
+   "id": "h02",
+   "kind": "hello",
+   "messages": [
+    "well hi there",
+    "doing okay",
+    "what else"
+   ]
+  },
+  {
+   "id": "h03",
+   "kind": "hello",
+   "messages": [
+    "greetings, small one",
+    "can't complain",
+    "jokes"
+   ]
+  },
+  {
+   "id": "h04",
+   "kind": "how_are_you",
+   "messages": [
+    "what's good with you today",
+    "sure",
+    "ok cool"
+   ]
+  },
+  {
+   "id": "h05",
+   "kind": "how_are_you",
+   "messages": [
+    "how is it going with you ferro",
+    "feeling great",
+    "what else"
+   ]
+  },
+  {
+   "id": "h06",
+   "kind": "how_are_you",
+   "messages": [
+    "doing okay today",
+    "feeling a bit down",
+    "really?"
+   ]
+  },
+  {
+   "id": "h07",
+   "kind": "what_can_you_do",
+   "messages": [
+    "what things do you know how to do",
+    "jokes",
+    "go on"
+   ]
+  },
+  {
+   "id": "h08",
+   "kind": "what_can_you_do",
+   "messages": [
+    "tell me your skills",
+    "feelings",
+    "sure"
+   ]
+  },
+  {
+   "id": "h09",
+   "kind": "what_can_you_do",
+   "messages": [
+    "what topics do you like talking about",
+    "go on",
+    "ok"
+   ]
+  },
+  {
+   "id": "h10",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "which tool was used to build you",
+    "really?",
+    "what else"
+   ]
+  },
+  {
+   "id": "h11",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "what happens here today",
+    "ok cool",
+    "go on"
+   ]
+  },
+  {
+   "id": "h12",
+   "kind": "ferrotensor_event",
+   "messages": [
+    "why are all these laptops open",
+    "sure",
+    "pretty good"
+   ]
+  },
+  {
+   "id": "h13",
+   "kind": "joke",
+   "messages": [
+    "got any good jokes for me",
+    "sure",
+    "can't complain"
+   ]
+  },
+  {
+   "id": "h14",
+   "kind": "joke",
+   "messages": [
+    "make me laugh please",
+    "go on",
+    "pretty good, thanks"
+   ]
+  },
+  {
+   "id": "h15",
+   "kind": "joke",
+   "messages": [
+    "know any funny stories or jokes",
+    "really?",
+    "doing okay"
+   ]
+  }
+ ]
+}

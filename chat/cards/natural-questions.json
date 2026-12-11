@@ -1,0 +1,17 @@
+{
+  "_note": "Natural questions for the facts of a style card: three per fact kind, as a guest would type them. Written on 10 Dec 2026 without sight of the generator's question wordings (only the reply templates were read, to learn what each kind means). Some of these will be in the training wordings and some will not: the score is the share of natural questions that get the right fact, not a held-out score. A reply is right when it contains the fact value. Run once with the final recipe; no tuning on it.",
+  "city": ["where do you live?", "which city are you from?", "where is your home?"],
+  "work": ["what do you do for a living?", "what is your job?", "what work do you do?"],
+  "study": ["what do you study?", "what are you studying?", "which subject do you study?"],
+  "food": ["what is your favourite food?", "what do you love to eat?", "which food do you like the most?"],
+  "drink": ["what is your favourite drink?", "what do you like to drink?", "which drink do you like the most?"],
+  "music": ["what music do you listen to?", "what kind of music do you like?", "which songs do you love?"],
+  "colour": ["what is your favourite colour?", "which colour do you like?", "what colour do you love the most?"],
+  "film": ["what films do you like?", "which movies do you love?", "what kind of movies do you watch?"],
+  "sport": ["which sport do you play?", "what sport do you like?", "do you play any sport?"],
+  "team": ["which team do you support?", "what is your favourite team?", "who do you cheer for?"],
+  "language": ["which languages do you speak?", "what language do you talk in?", "what languages do you know?"],
+  "trip": ["where do you want to travel?", "what is your dream trip?", "which place do you want to visit?"],
+  "festival": ["what is your favourite festival?", "which festival do you love?", "which festival do you wait for every year?"],
+  "bike": ["what bike do you ride?", "which bike do you have?", "what is your ride?"]
+}
