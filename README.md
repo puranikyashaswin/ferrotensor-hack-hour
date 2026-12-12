@@ -84,7 +84,7 @@ Elapsed: <n> s. Next: ./1-chat-talk.sh
 
 The script takes under four minutes on the laptop described under "What the numbers mean". A slower laptop needs longer: let it run.
 
-`./1-chat-talk.sh` opens the chat on your model. On a terminal it takes the full screen; add `--plain` for the line version. One line says which model it loaded. Type a message and press Enter. `/exit` ends it. The model learns small talk, questions about itself and a few typos. It says so when a question is too big for it ("I am too small to know that").
+`./1-chat-talk.sh` opens the chat on your model. On a terminal it takes the full screen; add `--plain` for the line version. One line says which model it loaded. Type a message and press Enter. `/exit` ends it. The model learns small talk, questions about itself and a few typos. All of it comes from chat lines that a small program writes on your laptop, and nothing is downloaded besides the program. It answers an insult calmly, says that nothing is stored when you ask whether it is prewritten, tells how it works, how big it is, how long it trained and how to train one like it, and replies to the short words of a room (acha, theek hai, lol, bro, kya haal hai, namaste). It says so when a question is too big for it ("I am too small to know that").
 
 The script never overwrites a model. It stops with one line when `out/chat` already exists, when `ferrotensor` is missing, or when the program is too old to train on chat rows. `./setup.sh` prints no `SETUP PASS` for such a program. Ask an organiser for the program of this hour and copy it into `bin/`: running `./setup.sh` again fetches the same file.
 

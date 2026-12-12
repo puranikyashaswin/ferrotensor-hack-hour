@@ -1715,6 +1715,255 @@ def _far_from_heldout(words):
 FOLLOW_WORDS = {k: _far_from_heldout(v) for k, v in FOLLOW_WORDS.items()}
 
 
+# Round 5 (12 Dec 2026): wider talk. A guest at the booth typed things the step-one model had never seen: an insult, "is this
+# prewritten", "acha". Four added kinds, each with its own random stream (see ADDED_KINDS), replace base rows:
+#   wide_rude   rude words and insults; a calm reply that never thanks
+#   wide_real   "is this prewritten / stored / fake / a script"; nothing is stored, each word comes from its numbers
+#   wide_self   about itself: how it works, its size, how long it trained, what trained it, what Ferrotensor is, what it is
+#   wide_short  the short words a room in Bengaluru types: acha, lol, bro, kya haal hai, theek hai, thanks yaar, namaste
+# (the short follow-ups of round 4 are the kind talk_follow). The replies are short and true for any guest's model: the name
+# of the trainer is the {name} slot, "this laptop", the size is {size}. No wording equals or is 85 percent like a message of
+# chat/talk_wide_heldout.json, the held-out list of the round, and none is a probe, exam or base-topic wording.
+WIDE_KINDS = ("wide_rude", "wide_real", "wide_self", "wide_short")
+WIDE_PARTS = {"wide_rude": 0.18, "wide_real": 0.17, "wide_self": 0.36, "wide_short": 0.29}  # of the --wide-share
+DEFAULT_WIDE_SHARE = 0.0
+
+WIDE_REPLIES = {
+    "wide_rude": [
+        "That was not kind. I am still happy to chat.", "That is not very nice. Let us talk about something else.",
+        "Please be kind. I am a small model, but I will listen.", "I do not like that word. Let us keep it friendly.",
+        "That was rude, but it is okay. What would you like to talk about?", "Let us be nice to each other. I am happy to chat.",
+        "I am only a small model. Please be kind, and we can chat.", "That was not kind. Want to try again, nicely?"],
+    "wide_real": [
+        "No. Nothing is stored. I write each word from my numbers.", "No, nothing is saved in advance. I make each word live, from my numbers.",
+        "No. I do not copy answers. I pick each word as I go, from my numbers.", "It is real. I write every word new, from my numbers.",
+        "No script. Each word comes from my numbers, one at a time.", "No, I am not a script. I make up each word from what I learned.",
+        "Nothing is prewritten. I choose each word as I talk, from my numbers."],
+    "wide_how": [
+        "I turn your words into numbers, then write one word at a time.", "I learned from chat lines which word usually comes next. Then I write like that.",
+        "My numbers were tuned on chat lines. I use them to pick each next word."],
+    "wide_size": [
+        "I have {size} numbers. They are called parameters.", "My size is {size} numbers. Big models have billions.",
+        "I am tiny: {size} numbers, trained on this laptop."],
+    "wide_time": [
+        "A few minutes. It took 977 steps on this laptop.", "Only a few minutes: 977 steps on the graphics chip.",
+        "Training was short, a few minutes and 977 steps."],
+    "wide_tool": [
+        "Ferrotensor trained me, on this laptop's graphics chip.", "A program called Ferrotensor trained me. It ran on this laptop's graphics chip.",
+        "Ferrotensor did. It is the program that trained me here, on the graphics chip."],
+    "wide_ferro": [
+        "Ferrotensor is the program that trained me. It runs on a laptop's graphics chip.", "It is the training program that made me. It uses the laptop's graphics chip.",
+        "Ferrotensor is a program for training models like me, on a laptop's graphics chip."],
+    "wide_make": [
+        "You can train one like me on your own laptop. It takes one command and a few minutes.",
+        "Yes! You can train one like me on your own laptop, with one command, in a few minutes.",
+        "It is easy. Run one command on your laptop, and a model like me trains in minutes."],
+    "wide_built": [
+        "A program wrote chat lines, and Ferrotensor trained me on them, on this laptop, in a few minutes.",
+        "I was made on this laptop: Ferrotensor trained me on chat lines in a few minutes.",
+        "Chat lines were written by a small program. Then Ferrotensor taught me from them in a few minutes."],
+    "wide_code": [
+        "The folder is on GitHub: ferrotensor-hack-hour.", "The code is open. Look for ferrotensor-hack-hour on GitHub.",
+        "It is on GitHub, in the ferrotensor-hack-hour folder."],
+    "wide_data": [
+        "I learned from chat lines that a small program wrote.", "My lessons were chat lines that a small program wrote.",
+        "I learned from chat lines. A small program wrote them."],
+    "wide_what": [
+        "I am Ferro, a small chat model. You are talking to me.", "I am a tiny chat model called Ferro. I was trained on this laptop.",
+        "This is Ferro, a small model that chats. Say hi!", "I am a small chat model. I learned to talk a few minutes ago."],
+    "wide_mean": [
+        "Sorry, I was not clear. I am a tiny model that only chats.", "I am small, so I may have said it badly. I can chat about small things.",
+        "Let me say it simply: I am a tiny model, and I only know small talk.", "Sorry if that was confusing. I mostly chat about small things."],
+    "wide_ack": [
+        "Okay! What would you like to talk about?", "Good! Tell me what is on your mind.", "Alright! Ask me anything small.",
+        "Okay, I am listening.", "Okay! Tell me more."],
+    "wide_lol": [
+        "Ha! Glad that made you smile.", "Ha ha! I like making people laugh.", "Glad you are laughing! Want another joke?", "Ha! Laughing is good."],
+    "wide_bro": [
+        "Yes, my friend? I am listening.", "Hey! What is on your mind?", "I am here, friend. What shall we chat about?", "Yes? Tell me."],
+    "wide_hows": [
+        "I am good! Kya haal hai means how are you. How are you?", "All good here. How are you doing?", "Doing fine! What is up with you?",
+        "I am well! How are you?"],
+    "wide_thx": [
+        "You are welcome, friend!", "Anytime, friend! Happy to chat.", "No problem at all! It was fun.", "My pleasure! Chat with me any time."],
+    "wide_cool": [
+        "Glad you like it! What is next?", "Nice! Tell me more.", "Thanks! Let us keep chatting.", "Great! What else is on your mind?"],
+}
+# a class of a kind: (name, weight, reply pools, wordings). A pool is a key of WIDE_REPLIES or of TOPICS.
+_ADJ = ["stupid", "dumb", "useless", "trash", "garbage", "pathetic", "worthless", "rubbish", "hopeless", "lame", "brainless", "clueless",
+        "idiotic", "crap", "pointless", "nasty", "rotten", "horrible", "awful", "boring and dumb"]
+_NOUN = ["a loser", "an idiot", "a moron", "a clown", "a waste of time", "a piece of junk", "a dumb robot", "a total fool"]
+WIDE_RUDE_WORDS = (
+    ["you are " + a for a in _ADJ] + ["u r " + a for a in _ADJ[:10]] + ["you are so " + a for a in _ADJ[:12]] + ["you are really " + a for a in _ADJ[:8]]
+    + [a + " bot" for a in _ADJ[:14]] + ["what a " + a + " bot" for a in _ADJ[:10]] + ["you are " + n for n in _NOUN] + ["you are such " + n for n in _NOUN if n[0] in "ai"]
+    + ["u r " + n for n in _NOUN[:5]]
+    + ["shut your mouth", "go away", "get lost", "leave me alone", "i hate this bot", "this bot sucks", "you talk rubbish", "what nonsense are you saying",
+       "worst bot ever", "you waste my time", "stop talking", "you bore me", "nobody likes you", "damn you", "screw you", "fuck off", "f off",
+       "what the hell is wrong with you", "bullshit", "what the hell", "shut the hell up", "you bloody fool", "bakwas bot", "bakwas", "pagal hai kya",
+       "chup kar", "chup", "bewakoof", "tum bekar ho", "you are a pain", "you are the dumbest", "you are an embarrassment", "i hate talking to you",
+       "you are so annoying bro", "just shut up", "you make me angry", "i am going to delete you", "i will throw you away", "you are a bad joke",
+       "you ugly thing", "your answers are trash", "your answers are garbage", "every answer you give is dumb"])
+WIDE_REAL_WORDS = [
+    "is this prewritten", "is this pre written", "are your answers prewritten", "is this scripted", "is this a script", "are you scripted",
+    "is this fake", "are you fake", "is this real", "are these answers stored", "are you reading from a list", "do you just copy answers",
+    "are you copying replies", "is it all saved in advance", "are the replies saved", "is this recorded", "are you just a script",
+    "are you prerecorded", "did someone write these answers", "is there a human typing", "is someone typing these", "is a person typing",
+    "is this a trick", "is this a demo or real", "is this live", "is this actually generated", "is this made up on the spot",
+    "do you make it up live", "are the words stored somewhere", "do you have a database of answers", "do you look up answers",
+    "is this hardcoded", "are your replies hardcoded", "are these canned answers", "are these canned replies", "is this all canned",
+    "is this a fixed list of replies", "do you only repeat what is saved", "are you playing a recording", "is this a recording",
+    "is this a pre made chat", "is this premade", "are your words premade", "is this a fake chat", "is this chat fake", "are you real or fake",
+    "are you a real model", "is this a real model", "is this really generated", "is this really live", "do you really write these",
+    "are you actually writing this", "is this typed by someone", "is somebody behind the screen", "is it a pretend chat", "is it a puppet",
+    "do you copy paste your answers", "do you memorise answers", "did you memorise these lines", "are these lines memorised",
+    "so is this scripted or what", "scripted or real", "fake or real bro", "is this for show", "is this staged", "is this rigged"]
+WIDE_CHATGPT_WORDS = [
+    "is chatgpt behind this", "is this secretly gpt", "are you just chatgpt in disguise", "is this an api call", "are you calling openai",
+    "is there a big model behind you", "is a bigger model answering", "are you a wrapper around gpt", "is this claude underneath",
+    "are you using gemini inside", "is this a chatgpt wrapper", "are you chatgpt with a new name", "is this gpt pretending",
+    "is this really chatgpt", "are you copying chatgpt", "do you ask chatgpt", "do you ask a big model", "is openai running you"]
+_HOW_SUBJ = ["this", "it", "all this", "a model like you", "your brain", "a chat model", "this thing"]
+WIDE_HOW_WORDS = (
+    ["how does " + s + " work" for s in _HOW_SUBJ] + ["how do " + s + " work" for s in ("chat models", "language models", "models like you")]
+    + ["explain how you work", "explain how this works", "tell me how you work", "how come you can talk", "how do you manage to talk",
+       "how did you learn to talk", "how do you pick your words", "how do you choose words", "how do you decide what to say",
+       "what is going on inside you", "what happens inside you", "what is happening inside", "what do you do with my words",
+       "how do you read my message", "how do you make your answers", "how do you come up with answers", "how are your answers made",
+       "how is this model made", "how was this made", "how did they make you", "how is a chat model made", "how is your talking possible",
+       "tell me how a model learns", "how does a model learn to chat", "how does training work", "what does training do",
+       "what happens when a model trains", "how do you know what to say"])
+WIDE_SIZE_WORDS = [
+    "how many numbers do you have", "how many numbers are in your brain", "how many parameters in you", "how many params", "how many params do you have",
+    "what is your parameter number", "tell me your size", "tell me how big you are", "how big is your head", "how big is your mind",
+    "how big is your brain really", "are you big or small", "are you tiny", "are you large", "how many weights", "how many weights are in you",
+    "how many millions are in you", "how many millions do you have", "is it a big model", "is this a big model", "is this a small model",
+    "how small are you", "how much do you weigh in parameters", "what is the size of this model", "how large is this model", "what is your model size",
+    "how big is this brain", "how many parameters does this have", "how big is the model on this laptop", "how big was your training model"]
+WIDE_TIME_WORDS = [
+    "how long did you train", "how long was the training", "how long did the training take", "how many steps did you train", "how many steps was it",
+    "how many steps did training take", "how long did you take to train", "how much time did training take", "was it long to train you",
+    "how quick was your training", "how fast did you learn", "how long to train this", "how long does training take", "how long to make you",
+    "how many minutes to train you", "how many minutes did that take", "how long did it take to learn all this", "was the training quick",
+    "did training take hours", "did training take days", "how many steps", "how many training steps", "how much training did you get",
+    "how long were you learning", "when did you learn all this", "when were you trained", "how long ago were you trained"]
+WIDE_TOOL_WORDS = [
+    "what trained you", "what program trained you", "what tool trained you", "what did they use to train you", "what was used to train you",
+    "which program trained you", "which tool trained you", "which software made you", "what software made you", "what made you",
+    "what built you", "what was used to make you", "what runs your training", "what did the training", "what is used to train models here",
+    "what trains models here", "what did you learn on", "what chip trained you", "what hardware trained you", "was it a gpu that trained you",
+    "did a gpu train you", "was a graphics chip used", "what tool is used here", "what is the tool they used", "what tool did they use"]
+WIDE_FERRO_WORDS = [
+    "ferrotensor kya hai", "ferrotensor", "whats ferrotensor bro", "what is ferrotensor bro", "what is this ferrotensor", "ferrotensor means",
+    "ferrotensor is what", "tell me what ferrotensor is", "what does ferrotensor mean", "what is ferrotensor exactly", "ferrotensor what is it",
+    "ferrotensor kya", "ferro tensor", "what is ferro tensor", "ferrotensor is a program", "what kind of tool is ferrotensor", "is ferrotensor a program",
+    "what is ferrotensor used for", "what does ferrotensor train", "what is the ferrotensor thing", "can you tell me about ferrotensor"]
+WIDE_WHAT_WORDS = [
+    "what is this", "what is this thing", "what is this bro", "what is this app", "what is this program", "what is this chat", "what is this machine",
+    "what are you exactly", "what exactly are you", "what are you really", "what kind of thing are you", "what sort of thing are you", "what type of model are you",
+    "whats this", "whats this thing", "whats this bot", "what is this bot", "what is this about", "what is going on here", "what are you doing here",
+    "what is this model", "what kind of model is this", "what kind of bot is this", "what am i talking to", "who or what are you",
+    "what are you made of", "what are you supposed to be", "are you a model", "are you a chat model", "are you a language model",
+    "i do not know what this is", "tell me what this is", "explain what you are"]
+WIDE_MEAN_WORDS = (
+    ["what do you mean you can " + x for x in ("talk", "chat", "write", "do that", "help me", "read", "see", "hear", "learn", "think", "code", "answer")]
+    + ["what do you mean", "what does that mean", "i do not understand", "i dont get it", "what do you mean by that", "huh what", "you lost me",
+       "can you explain that", "explain that again", "that makes no sense", "what are you saying", "say that again", "what did you say", "how do you mean",
+       "meaning what", "i am confused", "come again", "what do you mean by small", "what do you mean tiny", "i did not follow that",
+       "that was not clear", "be clearer please", "say it simply", "say it in simple words", "that is confusing"])
+WIDE_ACK_WORDS = [
+    "acha", "accha", "achha", "acha ok", "acha ji", "theek hai", "thik hai", "theek hai ji", "ok ji", "haan", "haan ji", "ji", "sahi hai", "sahi",
+    "chalo", "chalo ok", "ok boss", "ok bro", "okay bro", "ok yaar", "okay yaar", "fine bro", "alright bro", "got it bro", "samajh gaya", "ok understood",
+    "ohh acha", "oh acha", "acha acha", "ok ok", "okay okay", "hmm ok bro"]
+WIDE_LOL_WORDS = [
+    "lol", "lolll", "lmao", "rofl", "haha", "hahaha", "hehe", "hahah", "lol ok", "lol nice", "haha nice", "haha good one", "haha that was funny",
+    "that was funny lol", "ha ha ha", "lmao bro", "lol bro", "hehe nice", "haha lol", "lol that is funny", "so funny", "that is hilarious", "good one lol"]
+WIDE_BRO_WORDS = [
+    "bro listen", "bhai", "bhai sun", "yaar", "dude", "boss", "machan", "buddy", "my friend", "ferro bro", "hey bro", "oye", "oye bro", "arre bhai",
+    "bro bro", "hey boss", "dude listen", "yaar sun", "listen bro", "bro one thing", "ferro ji", "ferro bhai"]
+WIDE_HOWS_WORDS = [
+    "kya haal hai", "kya hal hai", "kya haal chaal", "kya haal hai bhai", "kya haal hai bro", "sab theek", "sab theek hai", "sab badhiya", "kaisa hai",
+    "kaisa hai bhai", "kaisi chal rahi hai", "kya chal raha hai", "kya scene hai", "whats up bro", "wassup", "sup bro", "wassup bro", "whats up man",
+    "kya haal ferro", "aur batao", "aur kya chal raha hai", "aur bhai kaisa hai"]
+WIDE_THX_WORDS = [
+    "thanks yaar", "thank you yaar", "thanks bro", "thanks bhai", "shukriya", "dhanyavad", "thanks a lot yaar", "thank you bro", "thx yaar",
+    "thanks dude", "thanks boss", "many thanks yaar", "thank you bhai", "thanks dost", "thanks machan", "thank you ji", "bahut shukriya", "shukriya bhai"]
+WIDE_COOL_WORDS = [
+    "nice one", "very nice", "so nice", "too good", "superb", "mast", "awesome bro", "wow bro", "wah", "kya baat hai", "bahut accha", "zabardast",
+    "lovely", "that is mast", "that is awesome", "super bro", "sahi hai bro", "nice bro", "cool bro", "great bro", "wow that is nice", "so cool bro", "fantastic"]
+WIDE_NAMASTE_WORDS = [
+    "namaste bro", "namaste dost", "hello namaste ji", "namaste sir", "namaste madam", "namaskar", "pranam", "ram ram", "namaste bhai", "namaste ferro ji",
+    "namaste to you", "namaste hello bro", "namaskar ji", "pranam ji", "namaste everyone here"]
+WIDE_REALLY_WORDS = [
+    "really bro", "seriously bro", "sach me", "sachi", "pakka", "sure bro", "is it", "acha really", "oh really bro", "true story", "no way bro", "pakka bro",
+    "sach bol raha hai", "is that so bro", "are you sure bro", "you sure bro", "oh is it"]
+WIDE_HMM_WORDS = ["hmm ok", "hmm acha", "hmm nice", "hm acha", "umm ok", "hmm theek hai", "hmmm ok bro", "hmm interesting bro", "umm acha", "hmm sahi"]
+WIDE_MAKE_WORDS = [
+    "how can i train you", "how do i train you", "can i train you", "can i train you too", "can i make one like you", "can i make a model like you",
+    "can i build one like you", "how do i make a model like you", "how do i make my own chat model", "how can i make my own model", "how can i train my own model",
+    "can i train my own model", "can i train one on my laptop", "can i do this on my laptop", "how do i train a model on my laptop", "how to train a model like you",
+    "how to make a chat model", "how can i get one like you", "how do i get my own ferro", "teach me to train you", "show me how to train you",
+    "can anyone train you", "can anyone make a model like you", "is it hard to train a model", "is it easy to train you", "what do i run to train you",
+    "which command trains you", "how do i start training", "what do i need to train you", "can i train you at home"]
+WIDE_BUILT_WORDS = [
+    "how were you made", "how were you built", "how were you created", "how did they make you", "how did they build you", "how was this model built",
+    "how do people make models like you", "how is a model like you made", "how did you come to be", "where did you come from", 
+    "how did you get made", "how come you exist", "tell me how you were made", "tell me how you were built"]
+WIDE_CODE_WORDS = [
+    "where is the code", "where can i get the code", "where is your code", "is the code open", "is it open source", "is this open source", "where is the source",
+    "where can i find the code", "where do i find the code", "where is the repo", "where is the folder", "where can i download this",
+    "where can i get the kit", "where do i get the kit", "is there a github", "is the code on github", "link to the code", "give me the link",
+    "can i see the code", "can i read your code", "where do i find ferrotensor", "where can i get ferrotensor"]
+WIDE_DATA_WORDS = [
+    "what did you learn from", "what data", "what data did you learn from", "what data were you trained on", "what data did they use", "what is your dataset",
+    "which dataset", "which dataset did you use", "which data did you use", "what did you study", "what did you read", "what did you read to learn",
+    "what were you trained on", "what were you taught from", "where did you learn from", "where did your data come from", "where does your data come from",
+    "what are your lessons from", "what was your training data", "what did they teach you with", "what is the data behind you", "which chats did you learn from",
+    "what chats did you read", "what texts did you learn from", "do you have a dataset", "what is in your dataset", "what dataset was it"]
+WIDE_CLASSES = {
+    "wide_rude": [("rude", 1, ["wide_rude"], WIDE_RUDE_WORDS)],
+    "wide_real": [("real", 5, ["wide_real"], WIDE_REAL_WORDS), ("gpt", 1, ["other_ai"], WIDE_CHATGPT_WORDS)],
+    "wide_self": [("how", 3, ["how_work", "wide_how"], WIDE_HOW_WORDS), ("size", 2, ["wide_size"], WIDE_SIZE_WORDS), ("time", 2, ["wide_time"], WIDE_TIME_WORDS),
+                  ("tool", 2, ["wide_tool"], WIDE_TOOL_WORDS), ("ferro", 2, ["wide_ferro"], WIDE_FERRO_WORDS), ("what", 3, ["wide_what"], WIDE_WHAT_WORDS),
+                  ("mean", 2, ["wide_mean"], WIDE_MEAN_WORDS), ("make", 3, ["wide_make"], WIDE_MAKE_WORDS), ("built", 1, ["wide_built"], WIDE_BUILT_WORDS),
+                  ("code", 2, ["wide_code"], WIDE_CODE_WORDS), ("data", 3, ["wide_data"], WIDE_DATA_WORDS)],
+    "wide_short": [("ack", 3, ["wide_ack"], WIDE_ACK_WORDS), ("lol", 2, ["wide_lol"], WIDE_LOL_WORDS), ("bro", 1, ["wide_bro"], WIDE_BRO_WORDS),
+                   ("hows", 1, ["wide_hows"], WIDE_HOWS_WORDS), ("thx", 1, ["wide_thx"], WIDE_THX_WORDS), ("cool", 2, ["wide_cool", "cool"], WIDE_COOL_WORDS),
+                   ("namaste", 1, ["greet_namaste"], WIDE_NAMASTE_WORDS), ("really", 1, ["really"], WIDE_REALLY_WORDS), ("hmm", 1, ["hmm"], WIDE_HMM_WORDS)],
+}
+
+
+def _load_wide_heldout_norms():
+    try:
+        with open(os.path.join(HERE, "talk_wide_heldout.json"), encoding="utf-8") as fh:
+            return {norm(m["text"]) for m in json.load(fh)["messages"]}
+    except OSError:
+        return set()
+
+
+WIDE_HELDOUT_NORMS = _load_wide_heldout_norms()
+
+
+def _far_from_wide_heldout(words):
+    """Drop a wording that equals a message of the held-out list or is at least 85 percent like one, or that the probe or the base topics hold."""
+    import difflib
+    keep = []
+    for w in words:
+        n = norm(w)
+        if n in WIDE_HELDOUT_NORMS or n in _TOPIC_WORDS or n in PROBE_NORMS or any(
+                difflib.SequenceMatcher(None, n, h).ratio() >= 0.85 for h in WIDE_HELDOUT_NORMS | PROBE_NORMS):
+            continue
+        keep.append(w)
+    return list(dict.fromkeys(keep))
+
+
+WIDE_CLASSES = {k: [(c, w, pools, _far_from_wide_heldout(words)) for c, w, pools, words in v] for k, v in WIDE_CLASSES.items()}
+
+
+def wide_pool(pool):
+    """The replies of a pool of the wide kinds: a key of WIDE_REPLIES, else of TOPICS (slots not filled)."""
+    return WIDE_REPLIES[pool] if pool in WIDE_REPLIES else TOPICS[pool]["replies"]
+
+
 def nonsense_text(rng, val):
     """One piece of nonsense: keyboard mashing, a word repeated, a few unrelated nouns, one noun, or digits and marks."""
     k = rng.randrange(10)
@@ -1752,6 +2001,13 @@ def talk_row(kind, rng, val, ctx):
         text = rng.choice(_split(FOLLOW_WORDS[cls], val))
         user, label = style(decorate(text, "light", val, rng), "?" if text.split()[0] in ("what", "is", "have", "do", "can", "any", "anything", "then") else "", rng)
         reply = rng.choice(FOLLOW_REPLIES[cls] if cls in FOLLOW_REPLIES else TOPICS[FOLLOW_TOPICS[cls]]["replies"])
+    elif kind in WIDE_KINDS:
+        classes = WIDE_CLASSES[kind]
+        cls = rng.choices(classes, [c[1] for c in classes])[0]
+        text = rng.choice(_split(cls[3], val))
+        question = re.match(r"(what|how|who|which|when|why|is|are|do|did|does|was|can|could|have|any|so|also)\b", text) and cls[0] not in ("hows",)
+        user, label = style(decorate(text, "light", val, rng), "?" if question else "", rng)
+        reply = rng.choice([r for p in cls[2] for r in wide_pool(p)])
     elif kind == TALK_HOW_KIND:
         text = rng.choice(_split(TALK_HOW, val))
         user, label = style(decorate(text, "light", val, rng), "" if text.split()[0] in ("hope", "i", "just", "checking", "tell", "let", "wondering") else "?", rng)
@@ -1772,7 +2028,7 @@ def talk_row(kind, rng, val, ctx):
 
 def one_row(kind, rng, val, ctx):
     """One (user, reply, kind, variant) row of the given class ('unknown', 'compound', 'name_intro' or a topic key)."""
-    if kind in TALK_KINDS or kind in (TALK_HOW_KIND, TALK_FOLLOW_KIND):
+    if kind in TALK_KINDS or kind in (TALK_HOW_KIND, TALK_FOLLOW_KIND) or kind in WIDE_KINDS:
         return talk_row(kind, rng, val, ctx)
     if kind in ("pages", "pages_refuse"):
         return page_row(rng, val, kind == "pages_refuse")  # not restyled by a card, and longer than MAX_WORDS on purpose
@@ -1813,7 +2069,7 @@ def one_row(kind, rng, val, ctx):
 # own rows and picks the positions where they take the place of base rows. So adding a kind, or changing its share, moves no
 # other row (H3 found that a shared stream let 5 percent of page rows shift the draw of every other row). To add a kind: put
 # its name here, give it a share in build(), and make one_row() return its rows.
-ADDED_KINDS = ("pages", "pages_refuse") + TALK_KINDS + (TALK_HOW_KIND, TALK_FOLLOW_KIND)
+ADDED_KINDS = ("pages", "pages_refuse") + TALK_KINDS + (TALK_HOW_KIND, TALK_FOLLOW_KIND) + WIDE_KINDS
 
 
 def add_rows(rows, n, val, ctx, added, added_seed):
@@ -1831,8 +2087,8 @@ def add_rows(rows, n, val, ctx, added, added_seed):
             if row is None:
                 continue
             if norm(row[0]) in EXAM_NORMS or norm(row[0]) in PAGE_CHECK_NORMS or norm(row[0]) in PROBE_NORMS or (
-                    (kind in TALK_KINDS or kind in (TALK_HOW_KIND, TALK_FOLLOW_KIND)) and norm(row[0]) in _TOPIC_WORDS) or (
-                    kind == TALK_FOLLOW_KIND and norm(row[0]) in HELDOUT_NORMS):
+                    (kind in TALK_KINDS or kind in (TALK_HOW_KIND, TALK_FOLLOW_KIND) or kind in WIDE_KINDS) and norm(row[0]) in _TOPIC_WORDS) or (
+                    kind == TALK_FOLLOW_KIND and norm(row[0]) in HELDOUT_NORMS) or (kind in WIDE_KINDS and norm(row[0]) in WIDE_HELDOUT_NORMS):
                 dropped += 1
                 continue
             if row[0] in seen and tries < q * 60:
@@ -1842,6 +2098,7 @@ def add_rows(rows, n, val, ctx, added, added_seed):
             seen.add(row[0])
             new.append(row)
         free = [i for i in range(len(rows)) if i not in taken]
+        assert len(free) >= q, "%s: %d rows asked, only %d rows can be replaced (the model's own facts keep theirs)" % (kind, q, len(free))
         taken.update(zip(own.sample(free, q), new))
     for i, row in taken.items():
         rows[i] = row
@@ -1938,7 +2195,7 @@ def sample_rows(card, n, rng):
 
 
 def build(seed=1, rows=120000, val_rows=2000, name="Asha", place=DEFAULT_PLACE, size=DEFAULT_SIZE, user_names="none",
-          card=None, fact_share=0.08, sample_share=0.05, pages_share=DEFAULT_PAGES_SHARE, pages_refuse_part=PAGE_REFUSE_SHARE, talk_share=DEFAULT_TALK_SHARE, how_share=DEFAULT_HOW_SHARE, follow_share=DEFAULT_FOLLOW_SHARE):
+          card=None, fact_share=0.08, sample_share=0.05, pages_share=DEFAULT_PAGES_SHARE, pages_refuse_part=PAGE_REFUSE_SHARE, talk_share=DEFAULT_TALK_SHARE, how_share=DEFAULT_HOW_SHARE, follow_share=DEFAULT_FOLLOW_SHARE, wide_share=DEFAULT_WIDE_SHARE):
     """Returns (train rows, val rows, stats). A row is (user, reply, kind, variant).
     With a card (as returned by card.load) the same data is restyled by the card; `name` is then the card's name."""
     global USER_NAMES
@@ -1954,6 +2211,8 @@ def build(seed=1, rows=120000, val_rows=2000, name="Asha", place=DEFAULT_PLACE, 
         shares[TALK_HOW_KIND] = how_share
     if follow_share > 0:  # same: at 0 there is no such key
         shares[TALK_FOLLOW_KIND] = follow_share
+    if wide_share > 0:  # same: at 0 there is no such key
+        shares.update({k: wide_share * part for k, part in WIDE_PARTS.items()})
     n_sample = 0
     if card:
         cm = load_card_module()
@@ -2029,6 +2288,8 @@ def main():
                     help="share of the rows that are more wordings of 'how are you' (list S2); 0 leaves them out")
     ap.add_argument("--follow-share", type=float, default=DEFAULT_FOLLOW_SHARE,
                     help="share of the rows that are short follow-ups: how the guest is, tell me more, one word for a subject, a short yes (list S3); 0 leaves them out")
+    ap.add_argument("--wide-share", type=float, default=DEFAULT_WIDE_SHARE,
+                    help="share of the rows that are the wide talk kinds: rude words, 'is this prewritten', questions about itself, short everyday words (round 5); 0 leaves them out")
     ap.add_argument("--card", help="a style card (JSON, see card.py): restyle all the data by it; its name fills the name slot")
     ap.add_argument("--fact-share", type=float, default=0.08, help="with --card: share of rows that ask for the card's facts")
     ap.add_argument("--sample-share", type=float, default=0.05, help="with --card: share of rows that are the card's sample rows")
@@ -2038,7 +2299,7 @@ def main():
     card = load_card_module().load(a.card) if a.card else None
     os.makedirs(a.out, exist_ok=True)
     train, val, s = build(a.seed, a.rows, a.val_rows, a.name, a.place, a.size, a.user_names, card, a.fact_share, a.sample_share,
-                           a.pages_share, a.pages_refuse_part, a.talk_share, a.how_share, a.follow_share)
+                           a.pages_share, a.pages_refuse_part, a.talk_share, a.how_share, a.follow_share, a.wide_share)
     write(train, a.out, "chat")
     write(val, a.out, "chat_val")
     if card:

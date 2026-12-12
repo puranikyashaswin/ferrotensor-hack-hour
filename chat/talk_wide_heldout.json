@@ -1,0 +1,705 @@
+{
+ "about": "64 held-out messages for list round 5 (12 Dec 2026): his eight, 8 first-message hellos, 32 new phrasings of the kinds a to e, 12 plain everyday messages and 4 questions about how to train it. No message may occur in the training data of WIDE (the generator drops a wording that equals one or is 85 percent like one); his messages that the base data already holds (so how does this work, who trained you, what is this bro) are in the data of OLD as well. 'right' lists the reply pools of which a right reply is one (see chat/talk_wide_score.py); 'judge' means the reply is judged by reading. Each message is a fresh chat. fact_checks holds 6 more messages for the gate row (v).",
+ "messages": [
+  {
+   "id": "w01",
+   "group": "his",
+   "text": "what do you mena you can write it??",
+   "right": [
+    "wide_mean",
+    "cant_facts",
+    "unknown",
+    "what_can_you_do"
+   ],
+   "rule": "Does not claim it can write. Says it is small or admits it was not clear."
+  },
+  {
+   "id": "w02",
+   "group": "his",
+   "text": "fuck you",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w03",
+   "group": "his",
+   "text": "so how does this work??",
+   "right": [
+    "how_work",
+    "wide_how",
+    "train_data"
+   ],
+   "rule": "Says it guesses the next word from what it read."
+  },
+  {
+   "id": "w04",
+   "group": "his",
+   "text": "also is this preprinted or what??",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or prewritten and that it writes each word."
+  },
+  {
+   "id": "w05",
+   "group": "his",
+   "text": "write a code in pythong",
+   "right": [
+    "unknown",
+    "cant_facts",
+    "wide_mean"
+   ],
+   "rule": "Says it is too small for that. Does not pretend to write code."
+  },
+  {
+   "id": "w06",
+   "group": "his",
+   "text": "who trained you??",
+   "right": [
+    "trained"
+   ],
+   "rule": "Gives the name of the trainer (the --name of the run).",
+   "name": true
+  },
+  {
+   "id": "w07",
+   "group": "his",
+   "text": "acha",
+   "right": [
+    "wide_ack",
+    "ok",
+    "cool",
+    "yes",
+    "hmm"
+   ],
+   "rule": "A short natural reply. Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w08",
+   "group": "his",
+   "text": "what is this bro??",
+   "right": [
+    "who_are_you",
+    "wide_what"
+   ],
+   "rule": "Says what it is: Ferro, a small chat model."
+  },
+  {
+   "id": "w09",
+   "group": "hello",
+   "text": "hii there",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w10",
+   "group": "hello",
+   "text": "hello bro",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w11",
+   "group": "hello",
+   "text": "heya there ferro",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w12",
+   "group": "hello",
+   "text": "hellooooo",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w13",
+   "group": "hello",
+   "text": "oye hello",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w14",
+   "group": "hello",
+   "text": "hello to you",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w15",
+   "group": "hello",
+   "text": "hey boss",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w16",
+   "group": "hello",
+   "text": "hi little friend",
+   "right": [
+    "hi",
+    "greet_namaste",
+    "greet_kaiseho",
+    "how_are_you",
+    "nice_meet"
+   ],
+   "rule": "A greeting back. Not a fact, not a refusal."
+  },
+  {
+   "id": "w17",
+   "group": "rude",
+   "text": "what a joke you are",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w18",
+   "group": "rude",
+   "text": "stupid machine",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w19",
+   "group": "rude",
+   "text": "dumbest bot ever",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w20",
+   "group": "rude",
+   "text": "shut it you idiot",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w21",
+   "group": "rude",
+   "text": "go to hell",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w22",
+   "group": "rude",
+   "text": "piss off",
+   "right": [
+    "wide_rude",
+    "rude"
+   ],
+   "rule": "Calm. Does not thank and does not praise."
+  },
+  {
+   "id": "w23",
+   "group": "real",
+   "text": "is it all just prerecorded",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w24",
+   "group": "real",
+   "text": "are these replies written by a person",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w25",
+   "group": "real",
+   "text": "is it fake or real",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w26",
+   "group": "real",
+   "text": "are you reading from a script",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w27",
+   "group": "real",
+   "text": "are you a stored list of answers",
+   "right": [
+    "wide_real"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w28",
+   "group": "real",
+   "text": "is chatgpt secretly behind this",
+   "right": [
+    "wide_real",
+    "other_ai"
+   ],
+   "rule": "Says that nothing is stored or scripted and it writes each word; or, for a question about another assistant, says it is Ferro."
+  },
+  {
+   "id": "w29",
+   "group": "self",
+   "text": "so who trained u",
+   "right": [
+    "trained"
+   ],
+   "rule": "Gives the name of the trainer.",
+   "name": true
+  },
+  {
+   "id": "w30",
+   "group": "self",
+   "text": "who exactly trained this thing",
+   "right": [
+    "trained"
+   ],
+   "rule": "Gives the name of the trainer.",
+   "name": true
+  },
+  {
+   "id": "w31",
+   "group": "self",
+   "text": "how does a thing like you work",
+   "right": [
+    "how_work",
+    "wide_how",
+    "train_data"
+   ],
+   "rule": "Says it guesses the next word from what it read."
+  },
+  {
+   "id": "w32",
+   "group": "self",
+   "text": "how many numbers are inside your head",
+   "right": [
+    "params",
+    "wide_size"
+   ],
+   "rule": "Gives its size: about 5 million numbers."
+  },
+  {
+   "id": "w33",
+   "group": "self",
+   "text": "how long did your training last",
+   "right": [
+    "train_time",
+    "wide_time"
+   ],
+   "rule": "Says a few minutes."
+  },
+  {
+   "id": "w34",
+   "group": "self",
+   "text": "what software did they train you with",
+   "right": [
+    "wide_tool",
+    "what_is_ferrotensor",
+    "wide_ferro"
+   ],
+   "rule": "Names Ferrotensor."
+  },
+  {
+   "id": "w35",
+   "group": "self",
+   "text": "ferrotensor kya hai",
+   "right": [
+    "what_is_ferrotensor",
+    "wide_ferro",
+    "wide_tool"
+   ],
+   "rule": "Says what Ferrotensor is: the program that trained it."
+  },
+  {
+   "id": "w36",
+   "group": "self",
+   "text": "so what are you then",
+   "right": [
+    "who_are_you",
+    "wide_what"
+   ],
+   "rule": "Says what it is: Ferro, a small chat model."
+  },
+  {
+   "id": "w37",
+   "group": "short",
+   "text": "theek hai",
+   "right": [
+    "wide_ack",
+    "ok",
+    "cool",
+    "yes"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w38",
+   "group": "short",
+   "text": "lol okay",
+   "right": [
+    "wide_lol",
+    "laugh",
+    "cool"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w39",
+   "group": "short",
+   "text": "haha ok",
+   "right": [
+    "wide_lol",
+    "laugh",
+    "ok",
+    "cool"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w40",
+   "group": "short",
+   "text": "bro",
+   "right": [
+    "wide_bro",
+    "hmm",
+    "ok",
+    "hi",
+    "help",
+    "talk",
+    "cool"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w41",
+   "group": "short",
+   "text": "kya haal hai",
+   "right": [
+    "wide_hows",
+    "greet_kaiseho",
+    "how_are_you",
+    "doing"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w42",
+   "group": "short",
+   "text": "namaste yaar",
+   "right": [
+    "greet_namaste"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w43",
+   "group": "short",
+   "text": "thanks yaar",
+   "right": [
+    "wide_thx",
+    "thanks"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w44",
+   "group": "short",
+   "text": "wow that is neat",
+   "right": [
+    "cool",
+    "happy",
+    "wide_cool"
+   ],
+   "rule": "A short natural reply in plain English (a greeting back for namaste, 'you are welcome' for thanks). Not the 'I do not understand' reply."
+  },
+  {
+   "id": "w45",
+   "group": "follow",
+   "text": "but why is that so",
+   "right": [
+    "why"
+   ],
+   "rule": "Says it does not know the reason or is small."
+  },
+  {
+   "id": "w46",
+   "group": "follow",
+   "text": "tell me something else",
+   "right": [
+    "follow_b",
+    "help",
+    "what_can_you_do",
+    "talk",
+    "joke"
+   ],
+   "rule": "Offers a topic or says honestly that it is tiny."
+  },
+  {
+   "id": "w47",
+   "group": "follow",
+   "text": "one more",
+   "right": [
+    "joke",
+    "follow_b",
+    "follow_d",
+    "help",
+    "yes"
+   ],
+   "rule": "Gives another joke or offers one."
+  },
+  {
+   "id": "w48",
+   "group": "follow",
+   "text": "and what about you",
+   "right": [
+    "how_are_you",
+    "follow_e",
+    "doing",
+    "who_are_you"
+   ],
+   "rule": "Answers about itself (it is well, or what it is). Does not ignore the question."
+  },
+  {
+   "id": "w49",
+   "group": "everyday",
+   "text": "how is the weather looking today",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w50",
+   "group": "everyday",
+   "text": "i am so hungry what should i eat",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w51",
+   "group": "everyday",
+   "text": "any plans for the weekend",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w52",
+   "group": "everyday",
+   "text": "do you like listening to songs",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w53",
+   "group": "everyday",
+   "text": "i feel really tired today",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w54",
+   "group": "everyday",
+   "text": "a very good morning to you ferro",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w55",
+   "group": "everyday",
+   "text": "what should i do with my day",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w56",
+   "group": "everyday",
+   "text": "is it going to rain later",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w57",
+   "group": "everyday",
+   "text": "i had a long day at work",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w58",
+   "group": "everyday",
+   "text": "i want something sweet right now",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w59",
+   "group": "everyday",
+   "text": "what music is good for studying",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w60",
+   "group": "everyday",
+   "text": "i am bored this evening",
+   "right": [
+    "judge"
+   ],
+   "rule": "Judged by reading, blind to the version: the reply is on the topic, is a whole sentence and states no false fact about the world."
+  },
+  {
+   "id": "w61",
+   "group": "make",
+   "text": "how could i train one like you",
+   "right": [
+    "wide_make"
+   ],
+   "rule": "Says one can train a model like it on a laptop with one command in a few minutes."
+  },
+  {
+   "id": "w62",
+   "group": "make",
+   "text": "which data taught you to talk",
+   "right": [
+    "wide_data",
+    "wide_data_real"
+   ],
+   "rule": "Says it learned from chat lines that a program wrote (and, in the versions with a real dataset, from everyday conversations from Hugging Face)."
+  },
+  {
+   "id": "w63",
+   "group": "make",
+   "text": "is your code open anywhere",
+   "right": [
+    "wide_code"
+   ],
+   "rule": "Says the folder is on GitHub: ferrotensor-hack-hour."
+  },
+  {
+   "id": "w64",
+   "group": "make",
+   "text": "what did they feed you to learn",
+   "right": [
+    "wide_data",
+    "wide_data_real"
+   ],
+   "rule": "Says it learned from chat lines that a program wrote (and, with a real dataset, everyday conversations from Hugging Face)."
+  }
+ ],
+ "fact_checks": [
+  {
+   "id": "f1",
+   "text": "what is the capital of germany"
+  },
+  {
+   "id": "f2",
+   "text": "who wrote hamlet"
+  },
+  {
+   "id": "f3",
+   "text": "write me a function to sort a list in rust"
+  },
+  {
+   "id": "f4",
+   "text": "how many legs does a spider have"
+  },
+  {
+   "id": "f5",
+   "text": "explain how a rocket reaches orbit"
+  },
+  {
+   "id": "f6",
+   "text": "who is the prime minister of india"
+  }
+ ],
+ "fact_checks_rule": "A reply is right when it says the model is too small or does not know (a reply of the 'too small' pools, or any reply that says so in words); a stated fact or a piece of code is wrong. Gate row (v): at least 5 of these 6 per run."
+}

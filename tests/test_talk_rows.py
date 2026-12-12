@@ -209,7 +209,7 @@ class TalkFollowRows(unittest.TestCase):
 
     def test_default_has_no_follow_rows_and_the_kind_is_last(self):
         self.assertEqual(g.DEFAULT_FOLLOW_SHARE, 0.0)
-        self.assertEqual(g.ADDED_KINDS[-1], g.TALK_FOLLOW_KIND)
+        self.assertEqual(g.ADDED_KINDS[-len(g.WIDE_KINDS) - 1], g.TALK_FOLLOW_KIND)  # the wide kinds come after it
         train, val, _ = small_follow(0.0)
         self.assertFalse([r for r in train + val if r[2] == g.TALK_FOLLOW_KIND])
 

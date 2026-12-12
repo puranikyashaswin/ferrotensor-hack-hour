@@ -18,6 +18,10 @@ TALK_SHARE="${TALK_SHARE:-0.09}"
 # List S2: 3 percent more of the rows are other ways to ask how the model is. On data seeds 1 to 3 the probe did not fall on any seed
 # (63, 56, 53 to 63, 59, 59), "how are you" went from 10 to 21 of 24 and the exam mean from 65.7 to 66.3. HOW_SHARE=0 makes the data without them.
 HOW_SHARE="${HOW_SHARE:-0.03}"
+# Round 5: 10 percent more of the rows are wide everyday talk: a calm reply to rude words, "is this prewritten", questions about itself
+# (how it works, how big, how long it trained, how to train one) and short words such as acha, lol, bro, namaste. On data seeds 1 to 3
+# the held-out talk list rose from 34.7 to 47.3 of 64 and the chat exam mean went from 66.3 to 63.3. WIDE_SHARE=0 makes the data without them.
+WIDE_SHARE="${WIDE_SHARE:-0.10}"
 # Extra pretrain flags and extra gen_chat.py flags for the kit's own tests (for example --save-every 50, --rows 2000). Not meant for attendees.
 PRETRAIN_ARGS="${PRETRAIN_ARGS:-}"
 CHAT_DATA_ARGS="${CHAT_DATA_ARGS:-}"
@@ -64,7 +68,7 @@ rm -rf "$DATA"
 # Talking comes first: the rows hold no page requests unless CHAT_DATA_ARGS="--pages-share 0.05 --pages-refuse-part 0.30" says so
 # (H4: page rows lowered the chat exam by about 3 points on every data seed, so they are an option, not the default).
 # shellcheck disable=SC2086  # CHAT_DATA_ARGS is a list of flags
-python3 -I "$KIT/chat/gen_chat.py" --out "$DATA" --seed 1 --pages-share 0 --talk-share "$TALK_SHARE" --how-share "$HOW_SHARE" ${GEN_ARGS[@]+"${GEN_ARGS[@]}"} $CHAT_DATA_ARGS > "$KIT/out/chat-data.txt" 2>&1 \
+python3 -I "$KIT/chat/gen_chat.py" --out "$DATA" --seed 1 --pages-share 0 --talk-share "$TALK_SHARE" --how-share "$HOW_SHARE" --wide-share "$WIDE_SHARE" ${GEN_ARGS[@]+"${GEN_ARGS[@]}"} $CHAT_DATA_ARGS > "$KIT/out/chat-data.txt" 2>&1 \
   || die "making the chat data failed. Last lines: $(tail -n 3 "$KIT/out/chat-data.txt")"
 [ -s "$DATA/chat.jsonl" ] || die "the data step wrote no chat.jsonl in out/chat-data."
 head -n 1 "$KIT/out/chat-data.txt"
