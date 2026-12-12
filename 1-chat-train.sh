@@ -74,7 +74,7 @@ python3 -I "$KIT/chat/gen_chat.py" --out "$DATA" --seed 1 --pages-share 0 --talk
 head -n 1 "$KIT/out/chat-data.txt"
 
 say "Training: $STEPS steps on out/chat-data/chat.jsonl, about $((STEPS * 216 / 1000)) s on an M2 MacBook Air. The loss should fall from about 5 to under 1."
-say "A slower laptop needs longer: let it run. If it is still training when part two starts, the organiser has a finished model on a stick: ./1-chat-rescue.sh FOLDER."
+say "A slower laptop needs longer: let it run. If it is still training when part two starts, raise a hand."
 wall_feed "$OUT/metrics.jsonl" pretrain
 # The Wall shows the model's reply to "hi" while it trains: step 0, and a saved checkpoint at about a third and two thirds
 # of the steps. The replies come from a copy of each checkpoint in out/chat-live, never from OUT, so training is not touched.

@@ -207,7 +207,7 @@ class TrainRefuses(StepCase):
         slow = next(l for l in run.stdout.splitlines() if "slower laptop" in l)
         self.assertIn("A slower laptop needs longer: let it run.", slow)
         self.assertIn("still training when part two starts", slow)
-        self.assertIn("finished model on a stick: ./1-chat-rescue.sh FOLDER.", slow)
+        self.assertIn("when part two starts, raise a hand.", slow)
 
     def test_a_failed_pretrain_says_so(self):
         run = self.train(STUB_FAIL="pretrain")

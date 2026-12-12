@@ -93,7 +93,7 @@ class CheckV3(unittest.TestCase):
         done = self.check()
         self.assertEqual(done.returncode, 1)
         self.assertIn("no ferrotensor binary", self.line(done, "binary:"))
-        self.assertIn("USB stick", self.line(done, "binary:"))
+        self.assertIn("Fix: ./setup.sh.", self.line(done, "binary:"))
 
     def test_python_below_3_8_says_what_to_do(self):
         real = sys.executable

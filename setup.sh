@@ -54,11 +54,11 @@ run_check() {
   bin="$(find_bin 2>/dev/null)" || bin=""
   ver=""
   if [ -z "$bin" ]; then
-    lack "binary: no ferrotensor binary in bin/, in \$FERROTENSOR or on PATH. Fix: ./setup.sh, or copy the binary from the USB stick into bin/."
+    lack "binary: no ferrotensor binary in bin/, in \$FERROTENSOR or on PATH. Fix: ./setup.sh."
   else
     ver="$("$bin" --version 2>/dev/null | head -n 1)" || ver=""
     if [ -z "$ver" ]; then
-      lack "binary: $bin does not run on this machine. Fix: delete it and run ./setup.sh, or copy the binary from the USB stick into bin/."
+      lack "binary: $bin does not run on this machine. Fix: delete it and run ./setup.sh."
     else
       if can_train_chat "$bin"; then
         pass "binary: $bin ($ver), trains on chat rows"
